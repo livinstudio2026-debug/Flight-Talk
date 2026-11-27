@@ -1,0 +1,63 @@
+{
+  "name": "flight-talk-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "seed": "node --env-file-if-exists=.env.local scripts/seed.js",
+    "seed:reset": "node --env-file-if-exists=.env.local scripts/seed.js --reset",
+    "seed:lock": "node --env-file-if-exists=.env.local scripts/lock-seed-accounts.js",
+    "db:verify": "node --env-file-if-exists=.env.local scripts/verify-db.js",
+    "test:auth": "node --env-file-if-exists=.env.local scripts/test-auth.js",
+    "test:rbac": "node --env-file-if-exists=.env.local scripts/test-rbac.js",
+    "test:users": "node --env-file-if-exists=.env.local scripts/test-users.js",
+    "test:rooms": "node --env-file-if-exists=.env.local scripts/test-rooms.js",
+    "test:allocation": "node --env-file-if-exists=.env.local scripts/test-allocation.js",
+    "test:templates": "node --env-file-if-exists=.env.local scripts/test-templates.js",
+    "test:checklist": "node --env-file-if-exists=.env.local scripts/test-checklist.js",
+    "test:realtime": "node --env-file-if-exists=.env.local scripts/test-realtime.js",
+    "test:chat": "node --env-file-if-exists=.env.local scripts/test-chat.js",
+    "test:voice": "node --env-file-if-exists=.env.local scripts/test-voice.js",
+    "test:dashboard": "node --env-file-if-exists=.env.local scripts/test-dashboard.js",
+    "test:archives": "node --env-file-if-exists=.env.local scripts/test-archives.js",
+    "test:mentions": "node --env-file-if-exists=.env.local scripts/test-mentions.js",
+    "test:images": "node --env-file-if-exists=.env.local scripts/test-images.js",
+    "test:replies": "node --env-file-if-exists=.env.local scripts/test-replies.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cloudinary": "^2.11.0",
+    "jose": "^6.0.0",
+    "mongoose": "^8.9.0",
+    "next": "16.4.6",
+    "pusher": "^5.3.4",
+    "pusher-js": "^8.6.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@vitest/coverage-v8": "^3.2.4",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "eslint-config-prettier": "^10.0.0",
+    "mongodb-memory-server": "^10.1.4",
+    "prettier": "^3.4.0",
+    "tailwindcss": "4.3.3",
+    "vitest": "^3.2.4"
+  }
+}
