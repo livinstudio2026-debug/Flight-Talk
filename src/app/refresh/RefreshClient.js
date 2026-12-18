@@ -1,25 +1,22 @@
 'use client';
 
 import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
 import { refreshSession } from '@/lib/apiClient';
 import AuthStage from '@/components/auth-ui/AuthStage';
 
 /** Landing spot when the 15-minute access token expired but the 7-day refresh token is still valid. */
 export default function RefreshClient({ next }) {
-  const router = useRouter();
-
   useEffect(() => {
     let cancelled = false;
     refreshSession().then((ok) => {
       if (cancelled) return;
-      router.replace(ok ? next : `/login?next=${encodeURIComponent(next)}`);
-      if (ok) router.refresh();
+      // Full page load: the renewed cookies are applied cleanly (same reason as the login form).
+      window.location.replace(ok ? next : `/login?next=${encodeURIComponent(next)}`);
     });
     return () => {
       cancelled = true;
     };
-  }, [next, router]);
+  }, [next]);
 
   return (
     <AuthStage hero={false}>
