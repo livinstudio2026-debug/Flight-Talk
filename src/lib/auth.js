@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { cookies } from 'next/headers';
 import mongoose from 'mongoose';
 import User from '../models/User.js';
@@ -32,10 +33,12 @@ export async function requireUser(request) {
 }
 
 /** For Server Components / layouts: returns the user or null. */
-export async function getServerUser() {
+// React cache(): the layout AND the page both call this in the same request, so the user is
+// loaded from MongoDB once instead of twice.
+export const getServerUser = cache(async () => {
   const store = await cookies();
   return getUserFromToken(store.get(ACCESS_COOKIE)?.value);
-}
+});
 
 /** The only user shape ever sent to the browser. */
 export function toPublicUser(user) {
