@@ -1,12 +1,10 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { roleHome } from '@/lib/roles';
 import FloatField from '@/components/auth-ui/PasswordField';
 
 export default function LoginForm({ next }) {
-  const router = useRouter();
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -36,8 +34,10 @@ export default function LoginForm({ next }) {
         return;
       }
       const { user } = data;
-      router.replace(user.mustChangePassword ? '/change-password' : (next ?? roleHome(user.role)));
-      router.refresh();
+      // Full page load on purpose: the new cookies are sent with a normal document request, so the
+      // page never depends on a soft navigation + refresh racing each other (blank page on cold starts).
+      // The button stays on "Signing in…" until the browser swaps pages.
+      window.location.assign(user.mustChangePassword ? '/change-password' : (next ?? roleHome(user.role)));
     } catch {
       fail('Network error. Check your connection and try again.');
       setBusy(false);
